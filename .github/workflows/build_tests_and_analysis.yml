@@ -34,7 +34,7 @@ jobs:
     uses: LedgerHQ/ledger-app-workflows/.github/workflows/reusable_build.yml@v1
     with:
       upload_app_binaries_artifact: test_app_binaries
-      flags: "use_test"
+      use_case: "use_test"
       artifact_retention_days: 1
 
   ragger_tests:

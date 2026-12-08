@@ -2,11 +2,10 @@
 
 The unit tests use the SDK unit-test framework (`LedgerUT`), based on
 [Unity](https://github.com/ThrowTheSwitch/Unity) and [CMock](https://github.com/ThrowTheSwitch/CMock).
-It is documented in the SDK, in `cmake/USAGE.md`.
+It is documented in the SDK, in [cmake/USAGE.md](https://github.com/LedgerHQ/ledger-secure-sdk/blob/master/cmake/USAGE.md).
 
 ## Prerequisites
 
-- CMake >= 3.10
 - Ruby, used by CMock to generate the mocks
 - libsodium (`libsodium-dev`), which computes the real hashes behind the crypto mocks
 - Network access on the first configuration, to fetch Unity and CMock
@@ -18,7 +17,7 @@ It is documented in the SDK, in `cmake/USAGE.md`.
 
 | Path | Content |
 | --- | --- |
-| `CMakeLists.txt` | Test declarations, one `ledger_unit_tests_add_test()` per test executable |
+| `CMakeLists.txt` | Test declarations, one `ledger_unit_tests_add_test()` per test executable, included from the root `CMakeLists.txt` |
 | `test_<name>.c` | Test executable `test_<name>` |
 | `fakes/fake_crypto.c` | libsodium SHA-256, SHA-512, HMAC-SHA512 and PBKDF2 plugged into the SDK crypto mocks, and the device seed |
 | `fakes/fake_sdk.c` | `TRY`/`THROW` context of the SDK |
@@ -36,22 +35,23 @@ covered.
 
 ## Build and run
 
-In `tests/unit` folder:
+From the app root folder:
 
 ```shell
-cmake -B build -S .
-cmake --build build
-ctest --test-dir build --output-on-failure
+cmake --preset unit-tests
+cmake --build --preset unit-tests
+ctest --preset unit-tests --output-on-failure
 ```
 
-A single test executable can also be run directly, for example `build/test_nbgl_mnemonic`.
+A single test executable can also be run directly, for example `build/unit-tests/tests/unit/test_nbgl_mnemonic`.
 
 ## Code coverage
 
 After running the tests:
 
 ```shell
-cmake --build build --target generate_coverage
+cmake --build --preset unit-tests --target generate_coverage
 ```
 
-It outputs `build/coverage.info`, `build/coverage.xml`, and an HTML report in `build/coverage/index.html`.
+It outputs `build/unit-tests/coverage.info`, `build/unit-tests/coverage.xml`,
+and an HTML report in `build/unit-tests/coverage/index.html`.
