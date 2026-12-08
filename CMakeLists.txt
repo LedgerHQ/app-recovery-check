@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION ${LEDGER_CMAKE_MINIMUM_VERSION})
 
 # Application version
-project(app-recovery-check VERSION 1.6.0 LANGUAGES C)
+project(app-recovery-check VERSION 1.6.1 LANGUAGES C)
 
 # Emulator tests only: fixed keyboard layout and clear screens
 option(KEYBOARD_NOT_SHUFFLED "Display the keyboard keys in a fixed order (tests only)" OFF)
