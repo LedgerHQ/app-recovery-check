@@ -20,6 +20,10 @@ ledger_app(
     # Application name
     NAME        "Recovery Check"
 
+    # Settings "Developer" line, and copyright holder ("(c) <year>" is prepended)
+    AUTHOR      "Ledger"
+    COPYRIGHT   "Ledger SAS"
+
     # Application variants
     VARIANT_PARAM NONE
     VARIANTS      recovery_check
