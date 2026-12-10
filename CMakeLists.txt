@@ -49,10 +49,6 @@ ledger_app(
 
     FEATURES
         NBGL_KEYBOARD
-
-    DISABLE
-        STACK_PROTECTOR
-        LINK_TIME_OPTIMIZATION
 )
 
 if(SCREEN_NOT_OBFUSCATED)
