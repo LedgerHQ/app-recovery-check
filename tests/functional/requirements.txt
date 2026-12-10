@@ -1,2 +1,2 @@
-ledgered
-ragger[tests,speculos]
+ledgered==0.22.0
+ragger[ledgercomm,speculos,tests]>=1.50.0
