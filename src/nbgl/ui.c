@@ -66,8 +66,8 @@ static void display_result_page(const bool result);
 #define NB_INFOS 3
 static const char* const infoTypes[NB_INFOS] = {"Version", "Developer",
                                                 "Copyright"};
-static const char* const infoContents[NB_INFOS] = {APPVERSION, "Ledger",
-                                                   "Ledger (c) 2026"};
+static const char* const infoContents[NB_INFOS] = {
+    APPVERSION, APP_METADATA_AUTHOR, APP_METADATA_COPYRIGHT};
 
 static const nbgl_contentInfoList_t infoList = {
     .nbInfos = NB_INFOS,
